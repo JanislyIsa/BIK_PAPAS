@@ -1,4 +1,3 @@
-
 const orden = {};  // { id: { id, nombre, precio, cantidad } }
 
 function agregarAOrden(btn) {
@@ -97,7 +96,6 @@ function continuarPago() {
         igv,
         total,
         cliente,
-        mesa: document.getElementById('etiquetaMesa') ? document.getElementById('etiquetaMesa').textContent : 'Mesa 01',
         idOrden: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
         fechaHora: new Date().toISOString()
     };
@@ -117,10 +115,8 @@ function obtenerClienteActual() {
 function cargarClienteEnHeader() {
     const cliente = obtenerClienteActual();
     const tituloEl = document.getElementById('etiquetaCliente');
-    const mesaEl = document.getElementById('etiquetaMesa');
     if (!cliente) return;
     if (tituloEl) tituloEl.textContent = cliente.nombre;
-    if (mesaEl && cliente.mesa) mesaEl.textContent = cliente.mesa;
 }
 
 document.addEventListener('DOMContentLoaded', function () {

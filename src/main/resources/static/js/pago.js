@@ -17,8 +17,7 @@ function cargarPedido() {
             subtotal: 17.28,
             igv: 3.11,
             total: 20.40,
-            cliente: { nombre: 'Mariana Landa', mesa: 'Mesa 12' },
-            mesa: 'Mesa 12',
+            cliente: { nombre: 'Mariana Landa' },
             idOrden: 'ORD-2849',
             fechaHora: new Date().toISOString()
         };
@@ -28,7 +27,7 @@ function cargarPedido() {
 
     const mesero = document.querySelector('.user-name') ? document.querySelector('.user-name').textContent.trim() : 'Admin';
     document.getElementById('pagoFooter').textContent =
-        'Orden: #' + pedidoActual.idOrden + '  ·  Mesero: ' + mesero + '  ·  ' + (pedidoActual.mesa || 'Mesa 01');
+        'Orden: #' + pedidoActual.idOrden + '  ·  Mesero: ' + mesero;
 }
 
 function seleccionarMetodo(metodo) {

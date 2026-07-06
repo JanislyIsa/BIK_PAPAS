@@ -1,4 +1,3 @@
-
 const CLIENTES_KEY = 'bikpapas_clientes_recientes';
 
 function obtenerClientesRecientes() {
@@ -27,7 +26,6 @@ function renderClientesRecientes() {
     cont.innerHTML = lista.map((c, i) => `
         <div class="cliente-reciente-item" onclick="usarClienteReciente(${i})">
             <span class="cliente-reciente-nombre">${c.nombre}</span>
-            <span class="cliente-reciente-mesa">${c.mesa || 'Sin mesa'}</span>
         </div>
     `).join('');
 }
@@ -43,14 +41,13 @@ function iniciarPedido(event) {
     event.preventDefault();
     const nombre = document.getElementById('nombreCliente').value.trim();
     const datosContacto = document.getElementById('contactoCliente').value.trim();
-    const mesa = document.getElementById('mesaCliente').value.trim() || 'Mesa 01';
 
     if (!nombre) {
         alert('Ingresa el nombre del cliente para continuar.');
         return false;
     }
 
-    const cliente = { nombre, datosContacto, mesa };
+    const cliente = { nombre, datosContacto };
     sessionStorage.setItem('bikpapas_cliente_actual', JSON.stringify(cliente));
     guardarClienteReciente(cliente);
 

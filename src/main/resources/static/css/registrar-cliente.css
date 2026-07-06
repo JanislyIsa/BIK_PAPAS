@@ -1,0 +1,79 @@
+.cliente-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px 28px;
+    background: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cliente-stepper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 26px;
+}
+.step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #aaa;
+}
+.step.done { color: #16a34a; }
+.step-num {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #e4e4e4; color: #888;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+}
+.step.done .step-num { background: #16a34a; color: #fff; }
+.step-line { width: 34px; height: 1.5px; background: #ddd; }
+
+.cliente-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 32px 34px;
+    width: 100%;
+    max-width: 420px;
+}
+.cliente-titulo { font-size: 20px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+.cliente-sub { font-size: 13px; color: #888; margin-bottom: 22px; }
+
+.campo { margin-bottom: 16px; }
+.campo label { display: block; font-size: 12px; font-weight: 600; color: #444; margin-bottom: 6px; }
+.campo .req { color: #BE0000; }
+.campo input {
+    width: 100%; padding: 11px 13px; border-radius: 8px; border: 1.5px solid #e2e2e2;
+    font-size: 13.5px; font-family: 'Inter', sans-serif; color: #1a1a1a; outline: none;
+    transition: border-color 0.15s;
+}
+.campo input:focus { border-color: #BE0000; }
+
+.btn-iniciar {
+    width: 100%; margin-top: 8px; padding: 13px; background: #BE0000; color: #fff; border: none;
+    border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: 'Inter', sans-serif; transition: background 0.15s;
+}
+.btn-iniciar:hover { background: #990000; }
+
+.cliente-divisor {
+    display: flex; align-items: center; text-align: center; margin: 22px 0 14px;
+    font-size: 11.5px; color: #bbb;
+}
+.cliente-divisor::before, .cliente-divisor::after { content: ""; flex: 1; height: 1px; background: #eee; }
+.cliente-divisor span { padding: 0 10px; white-space: nowrap; }
+
+.clientes-recientes { display: flex; flex-direction: column; gap: 8px; }
+.cliente-reciente-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 12px; border-radius: 8px; border: 1.5px solid #f0f0f0; cursor: pointer;
+    transition: border-color 0.15s;
+}
+.cliente-reciente-item:hover { border-color: #BE0000; }
+.cliente-reciente-nombre { font-size: 13px; font-weight: 600; color: #1a1a1a; }
+.cliente-reciente-mesa { font-size: 11px; color: #999; }
+.sin-recientes { text-align: center; font-size: 12px; color: #ccc; padding: 6px 0; }

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIK-PAPAS - Iniciar Sesión</title>
+    <link rel="stylesheet" th:href="@{/css/iniciarsesion.css}">
+    <style>
+        .alerta-error {
+            background: #fee2e2;
+            border: 1px solid #ef4444;
+            color: #b91c1c;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            font-size: 0.88rem;
+            text-align: center;
+        }
+        .alerta-logout {
+            background: #dcfce7;
+            border: 1px solid #22c55e;
+            color: #15803d;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            font-size: 0.88rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="lado-izquierdo">
+    <div class="overlay"></div>
+    <div class="texto-izquierdo">
+        <h1>Bienvenido al sistema administrativo de</h1>
+        <h1>BIK-PAPAS</h1>
+        <div class="linea-roja"></div>
+        <p>Gestión inteligente para el líder regional en botanas peruanas.</p>
+    </div>
+    <div class="sello">🔒 ENTERPRISE SECURITY STANDARD</div>
+</div>
+
+<div class="lado-derecho">
+
+    <form class="tarjeta"
+          th:action="@{/login}"
+          method="post"
+          id="loginForm">
+
+        <div class="logo"><span>B</span></div>
+
+        <h2>Iniciar Sesión</h2>
+        <p class="subtitulo">Ingrese sus credenciales corporativas</p>
+
+        <div class="alerta-error" th:if="${param.error}">
+            Usuario o contraseña incorrectos. Intente nuevamente.
+        </div>
+        <div class="alerta-logout" th:if="${param.logout}">
+            Ha cerrado sesión correctamente.
+        </div>
+
+        <div class="campo-grupo">
+            <label for="username">USUARIO</label>
+            <div class="campo-input">
+                <span class="icono">✉</span>
+                <input type="text" id="username" name="username"
+                       placeholder="Usuario" required autocomplete="username">
+            </div>
+        </div>
+
+        <div class="campo-grupo">
+            <label for="password">CONTRASEÑA</label>
+            <div class="campo-input">
+                <span class="icono">🔒</span>
+                <input type="password" id="password" name="password"
+                       placeholder="Contraseña" required autocomplete="current-password">
+                <span class="icono-ojo" onclick="togglePassword()">👁</span>
+            </div>
+        </div>
+
+        <div class="opciones">
+            <label class="recordarme">
+                <input type="checkbox" name="remember-me"> Recordarme
+            </label>
+            <a href="#" class="link-rojo">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button type="submit" class="btn-ingresar">Ingresar →</button>
+        <button type="button" class="btn-cancelar"
+                onclick="document.getElementById('loginForm').reset()">Cancelar</button>
+
+    </form>
+
+    <div class="footer-links">
+        <a href="#">AYUDA</a>
+        <a href="#">PRIVACIDAD</a>
+        <a href="#">TÉRMINOS</a>
+    </div>
+
+</div>
+
+<script>
+    function togglePassword() {
+        let input = document.getElementById("password");
+        input.type = (input.type === "password") ? "text" : "password";
+    }
+</script>
+
+</body>
+</html>

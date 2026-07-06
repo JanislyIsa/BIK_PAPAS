@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BIK-PAPAS - Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ══ SIDEBAR ══════════════════════════════════════════════ -->
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-name">BIK-PAPAS</div>
+        <div class="brand-sub">Logistics Management</div>
+    </div>
+    <hr class="sidebar-divider"/>
+    <a th:href="@{/dashboard}" class="nav-item active">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+    </a>
+    <a th:href="@{/caja}" class="nav-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        Caja
+    </a>
+    <div class="nav-group">
+        <button type="button" class="nav-item nav-toggle" onclick="toggleNavGroup(this)">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+            <span class="label">Ordenes</span>
+            <svg class="nav-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-submenu">
+            <a th:href="@{/registrar-cliente}" class="nav-subitem">Registrar pedido</a>
+            <a th:href="@{/pedidos}" class="nav-subitem">Pedidos</a>
+        </div>
+    </div>
+    <a href="#" class="nav-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Inventario
+    </a>
+    <a th:href="@{/postulantes}" class="nav-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        HHRR
+    </a>
+    <div class="sidebar-footer">
+        <div class="user-info">
+            <div class="user-avatar" th:text="${#strings.toUpperCase(#strings.substring(#authentication.name,0,1))}">A</div>
+            <div>
+                <div class="user-name" sec:authentication="name">Admin</div>
+                <div class="user-email">admin@bikpapas.pe</div>
+            </div>
+        </div>
+        <a href="#" class="nav-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            Settings
+        </a>
+        <form th:action="@{/logout}" method="POST">
+            <button type="submit" class="nav-item">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Log Out
+            </button>
+        </form>
+    </div>
+</aside>
+
+<!-- ══ MAIN ══════════════════════════════════════════════════ -->
+<div class="main">
+
+    <header class="topbar">
+        <div class="topbar-logo">B</div>
+        <div class="topbar-search">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" placeholder="Buscar transacción..."/>
+        </div>
+        <div class="topbar-right">
+            <div class="topbar-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </div>
+            <div class="topbar-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <!-- ── KPI CARDS ── -->
+        <div class="kpi-row">
+
+            <!-- Ventas del día -->
+            <div class="kpi-card">
+                <div class="kpi-label">Ventas del Día
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/></svg>
+                </div>
+                <div class="kpi-value" th:text="'S/ ' + ${#numbers.formatDecimal(ventasHoy, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</div>
+                <div class="kpi-sub" th:classappend="${variacionPositiva} ? 'kpi-up' : 'kpi-warn'">
+                    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                    <span th:text="${variacionVentas} + ' vs ayer'">—</span>
+                </div>
+            </div>
+
+            <!-- Saldo en caja -->
+            <div class="kpi-card">
+                <div class="kpi-label">Saldo en Caja
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </div>
+                <div class="kpi-value" th:text="'S/ ' + ${#numbers.formatDecimal(saldoCaja, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</div>
+                <div th:if="${sesionAbierta}">
+                    <div th:if="${cajaCoincide}" class="kpi-sub kpi-ok">✓ Coincide</div>
+                    <div th:unless="${cajaCoincide}" class="kpi-sub kpi-warn">⚠ Diferencia</div>
+                </div>
+                <div th:unless="${sesionAbierta}" class="kpi-sub" style="color:#aaa;">Sin sesión activa</div>
+            </div>
+
+            <!-- Stock bajo -->
+            <div class="kpi-card">
+                <div class="kpi-label">Insumos por Agotarse
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div class="kpi-value" th:style="${stockBajoCount > 0} ? 'color:#dc2626' : 'color:#16a34a'"
+                     th:text="${stockBajoCount} + ' items'">0 items</div>
+                <div th:if="${stockBajoCount > 0}" class="kpi-sub kpi-warn">⊘ Crítico</div>
+                <div th:unless="${stockBajoCount > 0}" class="kpi-sub kpi-ok">✓ Normal</div>
+            </div>
+
+            <!-- Empleados activos -->
+            <div class="kpi-card">
+                <div class="kpi-label">Personal Activo Hoy
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div class="kpi-value" th:text="${empleadosActivos} + ' empleados'">0 empleados</div>
+                <div class="kpi-sub" style="color:#888;">⊙ Estado: activos</div>
+            </div>
+        </div>
+
+        <!-- ── FILA PRINCIPAL ── -->
+        <div class="grid-main">
+
+            <!-- Gráfico ventas -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Ventas de los últimos 7 días</span>
+                    <div class="tab-group">
+                        <button class="tab active">Semana</button>
+                        <button class="tab">Mes</button>
+                    </div>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="ventasChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Insumos críticos desde BD -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Insumos Críticos</span>
+                </div>
+
+                <div th:if="${#lists.isEmpty(productosStockBajo)}" style="color:#aaa; font-size:13px; padding:8px 0;">
+                    Sin productos con stock crítico 🎉
+                </div>
+
+                <div th:each="prod : ${productosStockBajo}" class="insumo-item">
+                    <div class="insumo-header">
+                        <span class="insumo-name" th:text="${prod.nombreProducto}">Producto</span>
+                        <span class="insumo-pct" th:text="${prod.stockDisponible} + ' uds'">0 uds</span>
+                    </div>
+                    <!-- Barra basada en stock: 0–10 mapea a 0–100% del bar -->
+                    <div class="progress-bar">
+                        <div class="progress-fill"
+                             th:style="'width:' + (${prod.stockDisponible} * 10) + '%'"></div>
+                    </div>
+                </div>
+
+                <a th:href="@{/registrar-cliente}" style="text-decoration:none;">
+                    <button class="btn-gestionar">
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                        Gestionar Pedidos
+                    </button>
+                </a>
+            </div>
+        </div>
+
+        <!-- ── FILA INFERIOR ── -->
+        <div class="grid-bottom">
+
+            <!-- Últimas órdenes de la BD -->
+            <div class="card">
+                <div class="pedidos-header">
+                    <span class="card-title">Últimos pedidos</span>
+                    <a th:href="@{/pedidos}" class="ver-todos">Ver todos →</a>
+                </div>
+
+                <div th:if="${#lists.isEmpty(ultimasOrdenes)}" style="color:#aaa; font-size:13px; padding:16px 0; text-align:center;">
+                    No hay órdenes registradas aún.
+                </div>
+
+                <table th:unless="${#lists.isEmpty(ultimasOrdenes)}">
+                    <thead>
+                        <tr>
+                            <th>Orden #</th>
+                            <th>Cliente</th>
+                            <th>Estado</th>
+                            <th>Total</th>
+                            <th>Hora</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="ord : ${ultimasOrdenes}">
+                            <td style="font-weight:600; color:#1a1a1a;" th:text="'#' + ${ord.idOrden}">#0</td>
+                            <td th:text="${ord.cliente.nombre}">—</td>
+                            <td>
+                                <span th:switch="${ord.estado}">
+                                    <span th:case="'pendiente'" class="badge badge-pending">Pendiente</span>
+                                    <span th:case="'en_preparacion'" class="badge badge-prep">En preparación</span>
+                                    <span th:case="'listo_para_entregar'" class="badge badge-ready">Listo</span>
+                                    <span th:case="'entregado'" class="badge badge-ready">Entregado</span>
+                                    <span th:case="*" class="badge" th:text="${ord.estado}">—</span>
+                                </span>
+                            </td>
+                            <td style="font-weight:600;" th:text="'S/ ' + ${#numbers.formatDecimal(ord.montoTotal, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</td>
+                            <td style="color:#999;" th:text="${#temporals.format(ord.fechaHora, 'hh:mm a')}">—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Panel sesiones de caja -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Diferencias de caja</span>
+                </div>
+
+                <div th:if="${#lists.isEmpty(sesiones)}" style="color:#aaa; font-size:13px; padding:8px 0;">
+                    No hay sesiones de caja registradas.
+                </div>
+
+                <div th:each="sc : ${sesiones}">
+                    <!-- Calcular si hay diferencia -->
+                    <th:block th:with="
+                        efectivo=${sc.montoEfectivoCierre != null ? sc.montoEfectivoCierre : 0},
+                        yape=${sc.montoYapePlin != null ? sc.montoYapePlin : 0},
+                        sistema=${sc.totalVentasSistema != null ? sc.totalVentasSistema : 0},
+                        esCerrada=${sc.estadoSesion == 'CERRADA'}
+                    ">
+                        <div th:if="${!esCerrada}" class="caja-item match">
+                            <div>
+                                <div class="caja-label">
+                                    Caja Abierta<br/>
+                                    <span th:text="'Cajero: ' + ${sc.usuario.username}">—</span>
+                                </div>
+                                <div class="caja-sub" th:text="${sc.fechaApertura}">—</div>
+                            </div>
+                            <span class="badge-match">ABIERTA</span>
+                        </div>
+                        <div th:if="${esCerrada}" class="caja-item"
+                             th:classappend="${efectivo + yape == sistema} ? ' match' : ' diff'">
+                            <div>
+                                <div class="caja-label">
+                                    Cierre <span th:text="${sc.fechaCierre}">—</span><br/>
+                                    <span th:text="${sc.usuario.username}">—</span>
+                                </div>
+                                <div th:unless="${efectivo + yape == sistema}" class="caja-sub">Diferencia detectada</div>
+                                <div class="caja-amounts">
+                                    <span>Sistema<br/><strong th:text="'S/ ' + ${sistema}">—</strong></span>
+                                    <span>Contado<br/><strong th:text="'S/ ' + ${efectivo + yape}">—</strong></span>
+                                </div>
+                            </div>
+                            <span th:if="${efectivo + yape == sistema}" class="badge-match">MATCH</span>
+                            <span th:unless="${efectivo + yape == sistema}" class="badge-diff"
+                                  th:text="'DIFF ' + ${efectivo + yape - sistema}">DIFF</span>
+                        </div>
+                    </th:block>
+                </div>
+
+                <a th:href="@{/caja}" style="text-decoration:none;">
+                    <button class="btn-reporte">Ver Reporte Detallado</button>
+                </a>
+            </div>
+        </div>
+
+    </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- Datos del gráfico inyectados desde Thymeleaf -->
+<script th:inline="javascript">
+    const GRAF_LABELS = /*[[${grafLabels}]]*/ '[]';
+    const GRAF_DATOS  = /*[[${grafDatos}]]*/ '[]';
+</script>
+<script th:src="@{/js/sidebar.js}"></script>
+<script th:src="@{/js/dashboard.js}"></script>
+</body>
+</html>

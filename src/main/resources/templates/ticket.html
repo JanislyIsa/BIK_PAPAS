@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BIK-PAPAS - Ticket</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}"/>
+    <link rel="stylesheet" th:href="@{/css/ticket.css}"/>
+</head>
+<body>
+
+<!-- ══ SIDEBAR ══════════════════════════════════════════════ -->
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-name">BIK-PAPAS</div>
+        <div class="brand-sub">Logistics Management</div>
+    </div>
+    <hr class="sidebar-divider"/>
+    <a th:href="@{/dashboard}" class="nav-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+    </a>
+    <a th:href="@{/caja}" class="nav-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        Caja
+    </a>
+    <div class="nav-group open">
+        <button type="button" class="nav-item nav-toggle" onclick="toggleNavGroup(this)">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+            <span class="label">Ordenes</span>
+            <svg class="nav-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-submenu">
+            <a th:href="@{/registrar-cliente}" class="nav-subitem active">Registrar pedido</a>
+            <a th:href="@{/pedidos}" class="nav-subitem">Pedidos</a>
+        </div>
+    </div>
+    <a href="#" class="nav-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Inventario
+    </a>
+    <a th:href="@{/postulantes}" class="nav-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        HHRR
+    </a>
+    <div class="sidebar-footer">
+        <div class="user-info">
+            <div class="user-avatar" th:text="${#strings.toUpperCase(#strings.substring(#authentication.name,0,1))}">A</div>
+            <div>
+                <div class="user-name" sec:authentication="name">Admin</div>
+                <div class="user-email">admin@bikpapas.pe</div>
+            </div>
+        </div>
+        <a href="#" class="nav-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            Settings
+        </a>
+        <form th:action="@{/logout}" method="POST">
+            <button type="submit" class="nav-item">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Log Out
+            </button>
+        </form>
+    </div>
+</aside>
+
+<!-- ══ MAIN ══════════════════════════════════════════════════ -->
+<div class="main">
+
+    <header class="topbar">
+        <div class="topbar-logo">B</div>
+        <div class="topbar-search">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" placeholder="Buscar transacción..."/>
+        </div>
+        <div class="topbar-right">
+            <div class="topbar-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </div>
+            <div class="topbar-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+        </div>
+    </header>
+
+    <div class="ticket-content">
+
+        <!-- ── BOLETA ── -->
+        <div class="boleta">
+            <div class="boleta-logo">BP</div>
+            <div class="boleta-empresa">BIK-PAPAS</div>
+            <div class="boleta-direccion">2578+G34, Lurigancho-Chicosica 15464</div>
+            <div class="boleta-datos">
+                <span>RUC: 20456789123</span>
+                <span>Celular: (+51) 912 - 752 - 520</span>
+            </div>
+
+            <hr/>
+
+            <div class="boleta-info">
+                <div><span>N° de Orden:</span><strong id="ticketOrden">#ORD-0000</strong></div>
+                <div><span>Cliente:</span><strong id="ticketCliente">—</strong></div>
+                <div><span>Fecha:</span><strong id="ticketFecha">—</strong></div>
+            </div>
+
+            <hr/>
+
+            <table class="boleta-tabla">
+                <thead>
+                    <tr><th>Cant.</th><th>Producto</th><th class="al-derecha">Total</th></tr>
+                </thead>
+                <tbody id="ticketItems">
+                    <!-- filas generadas por JS -->
+                </tbody>
+            </table>
+
+            <hr/>
+
+            <div class="boleta-totales">
+                <div><span>Subtotal:</span><span id="ticketSubtotal">S/ 0.00</span></div>
+                <div><span>IGV (18%):</span><span id="ticketIgv">S/ 0.00</span></div>
+                <div class="total-final"><span>TOTAL:</span><span id="ticketTotal">S/ 0.00</span></div>
+            </div>
+
+            <p class="boleta-gracias">¡GRACIAS POR SU PREFERENCIA!</p>
+            <p class="boleta-nota">Representación impresa de la boleta electrónica.<br/>Puede consultar este comprobante en www.bistropro.pe/consulta</p>
+
+            <div class="boleta-qr">
+                <svg viewBox="0 0 60 60" width="56" height="56">
+                    <rect width="60" height="60" fill="#fff"/>
+                    <g fill="#111">
+                        <rect x="2" y="2" width="14" height="14"/><rect x="44" y="2" width="14" height="14"/><rect x="2" y="44" width="14" height="14"/>
+                        <rect x="20" y="4" width="4" height="4"/><rect x="28" y="4" width="4" height="4"/><rect x="34" y="8" width="4" height="4"/>
+                        <rect x="20" y="20" width="4" height="4"/><rect x="28" y="24" width="4" height="4"/><rect x="36" y="20" width="4" height="4"/>
+                        <rect x="20" y="30" width="4" height="4"/><rect x="24" y="36" width="4" height="4"/><rect x="30" y="30" width="4" height="4"/>
+                        <rect x="36" y="36" width="4" height="4"/><rect x="42" y="30" width="4" height="4"/><rect x="20" y="44" width="4" height="4"/>
+                        <rect x="28" y="48" width="4" height="4"/><rect x="36" y="44" width="4" height="4"/><rect x="44" y="48" width="4" height="4"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ── ACCIONES / ESTADO ── -->
+        <div class="ticket-side">
+            <div class="side-card">
+                <div class="side-titulo">Acciones de Emisión</div>
+                <button class="btn-imprimir" onclick="window.print()">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    Imprimir Ticket
+                </button>
+                <div class="acciones-secundarias">
+                    <button class="btn-secundario" onclick="descargarPDF()">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        PDF
+                    </button>
+                    <button class="btn-secundario" onclick="enviarWhatsApp()">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4l1.5 5.5A8 8 0 1 0 9 18.5L4 20l1.5-5"/><path d="M8 9a5 5 0 0 0 7 4"/></svg>
+                        WhatsApp
+                    </button>
+                </div>
+            </div>
+
+            <div class="side-card">
+                <div class="side-titulo">Estado de Transacción</div>
+                <div class="estado-confirmado">
+                    <div class="estado-check">
+                        <svg width="18" height="18" fill="none" stroke="#fff" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div>
+                        <div class="estado-texto">Pago Confirmado</div>
+                        <div class="estado-metodo" id="ticketMetodo">Yape (+51) *** *** 520</div>
+                    </div>
+                </div>
+
+                <div class="comentarios">
+                    <label>Comentarios del Ticket</label>
+                    <textarea id="comentarioTicket" placeholder="Añadir nota interna..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── TOAST ── -->
+    <div class="toast" id="toastTicket">
+        <svg width="16" height="16" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        ¡Ticket enviado correctamente!
+    </div>
+</div>
+
+<script th:src="@{/js/sidebar.js}"></script>
+<script th:src="@{/js/ticket.js}"></script>
+</body>
+</html>

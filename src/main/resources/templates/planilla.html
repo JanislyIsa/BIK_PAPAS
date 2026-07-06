@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Planilla - BIK-PAPAS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/planilla.css}">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <h1>BIK-PAPAS</h1>
+            <div class="sub">LOGISTICS MANAGEMENT</div>
+        </div>
+        <nav class="nav">
+            <a th:href="@{/dashboard}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></a>
+            <a th:href="@{/caja}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11"/><line x1="12" y1="11" x2="12" y2="11"/><line x1="16" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="8" y2="15"/><line x1="12" y1="15" x2="12" y2="15"/></svg><span>Caja</span></a>
+            <div class="nav-group">
+                <button type="button" class="nav-toggle" style="display:flex;align-items:center;gap:12px;padding:11px 12px;color:#F0D9D9;text-decoration:none;font-size:14px;margin-bottom:4px;border-radius:8px;width:100%" onclick="toggleNavGroup(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Ordenes</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg></button>
+                <div class="nav-sub">
+                    <a th:href="@{/registrar-cliente}">Registrar pedido</a>
+                    <a th:href="@{/pedidos}">Pedidos</a>
+                </div>
+            </div>
+            <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg><span>Inventario</span></a>
+            <a th:href="@{/postulantes}" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>HHRR</span></a>
+        </nav>
+        <div class="side-foot">
+            <div class="user">
+                <div class="avatar" th:text="${#strings.toUpperCase(#strings.substring(#authentication.name,0,1))}">A</div>
+                <div><div class="nm" sec:authentication="name">Admin</div><div class="em">admin@bikpapas.pe</div></div>
+            </div>
+            <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg><span>Settings</span></a>
+            <form th:action="@{/logout}" method="POST" style="margin:0">
+                <button type="submit" style="all:unset;display:flex;align-items:center;gap:10px;color:#F0D9D9;font-size:13px;padding:7px 4px;border-radius:6px;cursor:pointer;width:100%">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Log Out</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+    <main class="main">
+        <header class="topbar">
+            <nav class="tabs">
+                <a th:href="@{/postulantes}" class="tab">Postulantes</a>
+                <a th:href="@{/contrato}" class="tab">Contrato</a>
+                <a th:href="@{/asistencia}" class="tab">Asistencia</a>
+                <a th:href="@{/planilla}" class="tab active">Planilla</a>
+                <a th:href="@{/retiro}" class="tab">Retiros</a>
+            </nav>
+            <div class="topbar-right">
+                <span class="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+                <div class="avatar sm" th:text="${#strings.toUpperCase(#strings.substring(#authentication.name,0,1))}">A</div>
+            </div>
+        </header>
+        <div class="content">
+            <div class="page-head">
+                <div>
+                    <div class="page-title">Gestión de Planilla</div>
+                    <div class="page-sub">Cálculo y emisión de boletas de pago del personal.</div>
+                </div>
+            </div>
+
+            <div class="cols cols-1-04">
+                <div class="card">
+                    <div class="card-h"><span class="lbl">Generar boleta</span></div>
+                    <form method="get" th:action="@{/planilla}">
+                        <div class="field">
+                            <label>Colaborador</label>
+                            <select name="idEmpleado" onchange="this.form.submit()">
+                                <option value="">Seleccione un colaborador...</option>
+                                <option th:each="e : ${empleados}"
+                                        th:value="${e.idEmpleado}"
+                                        th:selected="${e.idEmpleado == idEmpleadoSeleccionado}"
+                                        th:text="${e.nombreCompleto + ' — DNI ' + e.dni}">Nombre</option>
+                            </select>
+                        </div>
+                    </form>
+
+                    <div th:if="${idEmpleadoSeleccionado != null and contratoVigente != null}">
+                        <div class="liq">
+                            <div><small class="muted">Sueldo Base</small><div class="amt" th:text="'S/ ' + ${#numbers.formatDecimal(contratoVigente.sueldo,1,'COMMA',2,'POINT')}">S/ 0.00</div></div>
+                            <div><small class="muted">Cargo</small><div class="amt" style="font-size:14px" th:text="${contratoVigente.cargo.nombreCargo}">—</div></div>
+                            <div><small class="muted">Días este mes</small><div class="amt" th:text="${diasTrabajados}">0</div></div>
+                        </div>
+                        <form th:action="@{/planilla/generar}" method="post">
+                            <input type="hidden" name="idEmpleado" th:value="${idEmpleadoSeleccionado}">
+                            <div class="field">
+                                <label>Días trabajados a liquidar (máx. 30)</label>
+                                <input type="number" name="diasTrabajados" min="0" max="30" th:value="${diasTrabajados}" required>
+                            </div>
+                            <button type="submit" class="btn btn-red btn-block">Generar Boleta de Pago</button>
+                        </form>
+                        <p class="muted" style="font-size:11px;margin-top:10px">Descuento estimado (13%) aplicado automáticamente sobre el monto proporcional a los días liquidados.</p>
+                    </div>
+                    <div th:if="${idEmpleadoSeleccionado != null and contratoVigente == null}" class="muted" style="font-size:13px">
+                        Este colaborador no tiene un contrato vigente registrado.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-h"><span class="lbl">Historial de boletas</span></div>
+                    <table>
+                        <thead><tr><th>N°</th><th>Trabajador</th><th>Emisión</th><th>Días</th><th>Descuentos</th><th>Neto</th></tr></thead>
+                        <tbody>
+                        <tr th:each="b : ${boletas}">
+                            <td th:text="${b.idBoleta}">1</td>
+                            <td th:text="${b.empleado.postulante.persona.nombre + ' ' + b.empleado.postulante.persona.apellido}">Nombre</td>
+                            <td th:text="${#temporals.format(b.fechaEmision, 'dd/MM/yyyy')}">01/01/2024</td>
+                            <td th:text="${b.diasTrabajados}">30</td>
+                            <td th:text="'S/ ' + ${#numbers.formatDecimal(b.descuentos,1,'COMMA',2,'POINT')}">S/ 0.00</td>
+                            <td><b th:text="'S/ ' + ${#numbers.formatDecimal(b.sueldoNeto,1,'COMMA',2,'POINT')}">S/ 0.00</b></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(boletas)}">
+                            <td colspan="6" class="muted" style="text-align:center;padding:24px">Aún no se han generado boletas de pago.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<script th:src="@{/js/sidebar.js}"></script>
+</body>
+</html>

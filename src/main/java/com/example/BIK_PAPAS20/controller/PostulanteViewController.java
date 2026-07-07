@@ -39,10 +39,6 @@ public class PostulanteViewController {
             postulanteService.registrar(nombre, apellido, dni, sexo, telefono, direccion, null);
             redirectAttributes.addFlashAttribute("mensajeExito", "Postulante registrado correctamente.");
         } catch (DataIntegrityViolationException e) {
-            // Causa mas comun: ya existe una persona con ese mismo DNI (uq_persona_dni),
-            // o la secuencia seq_persona quedo desincronizada con datos insertados
-            // manualmente en el pasado (por ejemplo con un script antiguo que usaba
-            // IDs fijos en vez de la secuencia). Ver database/06_resync_sequences.sql.
             redirectAttributes.addFlashAttribute("mensajeError",
                     "No se pudo registrar el postulante: el DNI ingresado ya existe o hubo un conflicto de datos. " +
                     "Verifica el DNI e intenta nuevamente.");

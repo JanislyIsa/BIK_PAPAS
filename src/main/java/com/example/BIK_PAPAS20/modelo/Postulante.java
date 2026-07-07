@@ -24,4 +24,6 @@ public class Postulante {
 
     @Column(name = "archivo_cv", length = 255)
     private String archivoCv;
+
+
 }

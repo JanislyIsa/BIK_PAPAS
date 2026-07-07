@@ -10,7 +10,6 @@
 </head>
 <body>
 
-<!-- ══ SIDEBAR ══════════════════════════════════════════════ -->
 <aside class="sidebar">
     <div class="sidebar-brand">
         <div class="brand-name">BIK-PAPAS</div>
@@ -65,7 +64,6 @@
     </div>
 </aside>
 
-<!-- ══ MAIN ══════════════════════════════════════════════════ -->
 <div class="main">
 
     <header class="topbar">
@@ -117,7 +115,6 @@
                     </tr>
                 </thead>
 
-                <!-- Cuerpo servido por backend (Thymeleaf) cuando exista PedidoController -->
                 <tbody th:if="${pedidos != null and !#lists.isEmpty(pedidos)}">
                     <tr th:each="p : ${pedidos}">
                         <td class="celda-orden" th:text="'#' + ${p.idOrden}">#0</td>
@@ -138,7 +135,6 @@
                     </tr>
                 </tbody>
 
-                <!-- Cuerpo de demostración (JS) cuando aún no hay backend conectado -->
                 <tbody id="pedidosDemoBody"></tbody>
             </table>
 

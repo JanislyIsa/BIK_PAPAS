@@ -34,7 +34,10 @@ function renderOrden() {
 
     if (items.length === 0) {
         vacia.style.display = 'flex';
-        actualizarTotales(0);
+        // Si está vacía, reseteamos la pantalla a 0
+        document.getElementById('subtotal').innerText = 'S/ 0.00';
+        document.getElementById('igv').innerText = 'S/ 0.00';
+        document.getElementById('total').innerText = 'S/ 0.00';
         return;
     }
     vacia.style.display = 'none';
@@ -66,16 +69,24 @@ function renderOrden() {
         container.appendChild(div);
     });
 
-    const subtotal = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
-    actualizarTotales(subtotal);
+    // Simplemente llamamos a la función actualizadora
+    actualizarTotales();
 }
 
-function actualizarTotales(subtotal) {
-    const igv   = subtotal * 0.18;
-    const total = subtotal + igv;
-    document.getElementById('subtotal').textContent = 'S/ ' + subtotal.toFixed(2);
-    document.getElementById('igv').textContent      = 'S/ ' + igv.toFixed(2);
-    document.getElementById('total').textContent    = 'S/ ' + total.toFixed(2);
+function actualizarTotales() {
+    const items = Object.values(orden);
+
+    // 1. La suma directa nos da el TOTAL real (porque ya incluye IGV)
+    let totalFinal = items.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+
+    // 2. Desglosamos hacia atrás
+    let subtotal = totalFinal / 1.18;
+    let igv = totalFinal - subtotal;
+
+    // 3. Pintamos en el HTML
+    document.getElementById('subtotal').innerText = 'S/ ' + subtotal.toFixed(2);
+    document.getElementById('igv').innerText = 'S/ ' + igv.toFixed(2);
+    document.getElementById('total').innerText = 'S/ ' + totalFinal.toFixed(2);
 }
 
 function continuarPago() {
@@ -85,16 +96,16 @@ function continuarPago() {
         return;
     }
 
-    const subtotal = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
-    const igv = subtotal * 0.18;
-    const total = subtotal + igv;
+    const total = items.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+    const subtotal = total / 1.18;
+    const igv = total - subtotal;
     const cliente = obtenerClienteActual();
 
     const pedido = {
         items,
-        subtotal,
-        igv,
-        total,
+        subtotal: parseFloat(subtotal.toFixed(2)),
+        igv: parseFloat(igv.toFixed(2)),
+        total: parseFloat(total.toFixed(2)),
         cliente,
         idOrden: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
         fechaHora: new Date().toISOString()
